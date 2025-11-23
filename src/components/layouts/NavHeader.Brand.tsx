@@ -12,11 +12,11 @@ export default function NavHeaderBrand({ href, ...props }: Props) {
       aria-label="Home Link"
     >
       <img
-        src="/assets/logos/company-logo.webp"
+        src="/assets/logos/megallantaslogo.jpg"
         alt="Company Logo"
         className="h-[40px] w-[40px] rounded-full"
       ></img>
-      <span className="ml-2 text-lg font-semibold">Amadeus Studio</span>
+      <span className="ml-2 text-lg font-semibold">Mega llantas</span>
     </Link>
   );
 }

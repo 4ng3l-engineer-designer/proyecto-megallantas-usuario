@@ -29,48 +29,55 @@ export default function NavHeader({
   return (
     <nav
       className={cn(
-        `bg-background/95 fixed z-[100] flex h-[65px] w-full items-center  justify-center border-b backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-gray-500 dark:supports-[backdrop-filter]:bg-black/60`,
+        // Estilos de la barra de navegación (fixed, fondo, blur)
+        `bg-background/95 fixed z-[100] flex h-[65px] w-full items-center  justify-center border-b backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:border-gray-500 dark:supports-[backdrop-filter]:bg-black/60`,
         className
       )}
       {...props}
     >
       <ContainerFluid className="flex justify-between">
+        {/* Lado Izquierdo: Marca y Menú principal (solo Productos) */}
         <div className="flex gap-4">
           <NavHeaderBrand href={"/"}></NavHeaderBrand>
           <NavHeaderMenu className="hidden lg:block"></NavHeaderMenu>
         </div>
 
+        {/* Lado Derecho: Tema y Login */}
         <div className="flex items-center gap-4">
-          <div className="preferences  hidden items-center gap-4 md:flex">
+          {/* Botón de Tema (Negro/Blanco) - Visible en MD y superior */}
+          <div className="preferences  hidden items-center gap-4 md:flex">
             <ButtonToggleTheme></ButtonToggleTheme>
           </div>
 
+          {/* Botón de Login (Visible en SM y superior) */}
           <div className="hidden gap-4 sm:flex">
             <Button asChild variant={"outline"}>
               <Link href={"/login"}>Login</Link>
             </Button>
-            <Button asChild>
-              <Link href={"/signup"}>Get in touch!</Link>
-            </Button>
+            {/* El botón "Get in touch!" ha sido ELIMINADO de aquí */}
           </div>
 
+          {/* Contenedor del menú móvil (Sheet) - Visible solo en LG e inferior */}
           <div className="sheet-container flex items-center lg:hidden">
+            {/* Botón de Tema en móvil */}
+            <ButtonToggleTheme className="block md:hidden"></ButtonToggleTheme>
+            
             <Sheet>
               <SheetTrigger>
                 <Menu></Menu>
               </SheetTrigger>
               <SheetContent className="pt-20">
                 <SheetHeader>
-                  <SheetTitle>Mobile Menu</SheetTitle>
-                  <SheetDescription>
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                    Quasi libero fugit eum inventore animi autem, ducimus
-                    repellendus optio quaerat sapiente dolorem esse officia unde
-                    cum ratione aspernatur incidunt natus! Voluptatibus ea
-                    corrupti quos excepturi laboriosam nihil velit totam, odio
-                    error!
-                  </SheetDescription>
+                  <SheetTitle>Menú Móvil</SheetTitle>
                 </SheetHeader>
+                <NavHeaderMenu className="flex flex-col gap-4 mt-4" />
+                {/* Agregamos solo el botón de Login en el menú móvil */}
+                <div className="flex flex-col gap-4 mt-8">
+                  <Button asChild variant={"outline"}>
+                    <Link href={"/login"}>Login</Link>
+                  </Button>
+                  {/* El botón "Get in touch!" ha sido ELIMINADO de aquí */}
+                </div>
               </SheetContent>
             </Sheet>
           </div>
